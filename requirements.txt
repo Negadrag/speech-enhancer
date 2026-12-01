@@ -1,0 +1,8 @@
+﻿numpy
+scipy
+soundfile
+fastapi
+uvicorn
+python-multipart
+deepfilternet
+# torch + torchaudio: install the CUDA build first, see README

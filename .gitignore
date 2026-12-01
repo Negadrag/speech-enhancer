@@ -1,0 +1,12 @@
+work/
+out/
+.venv/
+web/node_modules/
+web/dist/
+__pycache__/
+samples/
+*.wav
+*.mp3
+*.flac
+*.ogg
+.claude/
