@@ -35,10 +35,20 @@ def deepfilternet(x: np.ndarray, sr: int, atten_lim_db: float | None = None) -> 
                 sys.modules["torchaudio.backend"] = types.ModuleType("torchaudio.backend")
                 sys.modules["torchaudio.backend.common"] = shim
         from df.enhance import enhance, init_df
+        import df.logger as _dflog
+
+        # DeepFilterNet shells out to `git` to log a commit hash, which crashes on PCs
+        # without git (e.g. the offline bundle). The hash is only cosmetic.
+        _dflog.get_commit_hash = lambda: None
     except ImportError as e:  # pragma: no cover
         raise RuntimeError("DeepFilterNet not installed: pip install torch torchaudio deepfilternet") from e
     if "model" not in _dfn_cache:
-        model, state, _ = init_df(log_level="ERROR")
+        import os
+
+        # Portable/offline bundles ship the weights and point DF_MODEL_DIR at them;
+        # otherwise DeepFilterNet downloads DeepFilterNet3 to its user cache on first use.
+        model_dir = os.environ.get("DF_MODEL_DIR") or None
+        model, state, _ = init_df(model_base_dir=model_dir, log_level="ERROR")
         _dfn_cache.update(model=model, state=state)
     model, state = _dfn_cache["model"], _dfn_cache["state"]
     target_sr = state.sr()

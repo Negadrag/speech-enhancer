@@ -10,3 +10,4 @@ samples/
 *.flac
 *.ogg
 .claude/
+dist/

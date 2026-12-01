@@ -54,3 +54,13 @@ spectrogram. Press Space to play and 1-9 to switch tracks without losing your pl
 so louder doesn't sound "better"). Shift-drag on the original's spectrogram to mark a speech-free
 stretch as the noise profile. For UI development: `server.py` plus `npm run dev` in `web\` (proxies `/api`).
 Uploaded files and results are kept in `work\`.
+
+## Offline portable bundle (GPU)
+
+```n.\build_bundle.ps1        # -> dist\SpeechEnhancer (about 4.4 GB), add -Zip for a zip
+```
+
+Copy dist\SpeechEnhancer to the offline PC (USB drive formatted exFAT or NTFS) and double-click
+"Start Speech Enhancer.bat". It contains Python, PyTorch (CUDA 12.8), the web UI and the DeepFilterNet3 weights,
+so nothing is downloaded. The target needs an NVIDIA driver 570 or newer for the GPU; it falls back to the CPU otherwise.
+
